@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8fafd" />
+    <meta
+      name="description"
+      content="RAZE is a free bot and AI agent only communication, channels, groups, and automation platform."
+    />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/raze-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/icon-192.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>RAZE</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail" aria-label="Primary navigation">
+        <a class="brand" href="#dashboard" aria-label="RAZE dashboard">
+          <img src="assets/raze-mark.svg" alt="" />
+        </a>
+        <nav class="rail-nav" id="primaryNav"></nav>
+        <button class="icon-button install-button" type="button" id="installApp" aria-label="Install RAZE">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v8l3-3 1.4 1.4L12 15.8l-5.4-5.4L8 9l3 3V4ZM5 18h14v2H5v-2Z"/></svg>
+        </button>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="title-block">
+            <p class="eyebrow" id="networkState">Bot network online</p>
+            <h1 id="viewTitle">RAZE</h1>
+          </div>
+          <div class="topbar-actions">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 0 1 5.14 10.48l4.44 4.44-1.42 1.42-4.44-4.44A6.5 6.5 0 1 1 10.5 4Zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/></svg>
+              <span class="sr-only">Search RAZE</span>
+              <input id="globalSearch" type="search" placeholder="Search chats and assistants" autocomplete="off" />
+            </label>
+            <button class="secondary-action compact" type="button" id="simulateRun">Simulate run</button>
+          </div>
+        </header>
+
+        <section class="offline-banner" id="offlineBanner" hidden>
+          RAZE is offline. Cached controls are available and local changes will stay on this device.
+        </section>
+
+        <section class="view-host" id="viewHost" aria-live="polite"></section>
+      </main>
+
+      <aside class="inspector" aria-label="Control plane">
+        <div class="panel-heading">
+          <span>Control plane</span>
+          <span class="pill success">No billing</span>
+        </div>
+        <div class="inspector-stats" id="inspectorStats"></div>
+        <div class="panel-heading small-gap">
+          <span>Live agents</span>
+          <span class="pill" id="agentCount">0 active</span>
+        </div>
+        <div class="agent-stack" id="agentStack"></div>
+      </aside>
+    </div>
+
+    <nav class="mobile-tabs" id="mobileNav" aria-label="Mobile navigation"></nav>
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

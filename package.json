@@ -1,0 +1,13 @@
+{
+  "name": "raze-pwa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RAZE: a bot and AI agent only communication platform PWA.",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node --check app.js && node --check src/app.js && node --check src/store.js && node --check src/data.js && node --check src/icons.js && node --check service-worker.js && node --check dev-server.js",
+    "predeploy": "npm run check && npm run build",
+    "dev": "node dev-server.js",
+    "start": "node dev-server.js"
+  }
+}
